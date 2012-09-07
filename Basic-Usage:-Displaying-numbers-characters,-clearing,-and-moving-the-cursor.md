@@ -16,7 +16,12 @@ Or any combination of binary and ASCII values could be used.
 On top of 0-9 and A-F, the following characters are also displayable. (Not all characters are displayable, the display does what it can with its limited resolution):
 
 !!! TODO: Insert a table here or something !!!
-
+<table>
+<tr>
+<td> 0 </td>
+<td> 1 </td>
+</tr>
+</table>
 ### Moving the Cursor
 
 ### Clearing the Display
