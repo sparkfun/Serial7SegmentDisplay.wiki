@@ -44,19 +44,12 @@ To make the display read _12Ab_., we can't be guaranteed that the cursor is at p
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x0A);  <font color="#7E7E7E">// Hex value for 10, will display 'A'</font>
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'B'</font>);   <font color="#7E7E7E">// ASCII value for 'B', will display 'b'</font>
 </pre>
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/animation_12ab_md.gif" /></p>
 
 **Note:** The clear display command byte value is equivalent to the ASCII value for the 'v' character. This value was chosen because 'v' is not all that displayable on a 7-segment display.
 
 ## <a name="cursor" id="cursor"></a>Cursor Control
-When displayable data is received, the character is displayed at the current cursor position, and then the cursor progresses one spot forward. Upon displaying a character on the fourth digit (right-most), the cursor will progress to the first digit (left-most).
-
-In the example above (printing _12Ab_), we assumed the cursor was positioned at digit 1.
-<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/animation_12ab_md.gif" /></p>
-In this case, the next displayable byte received would overwrite the _1_ at position 1.
-
-Only displayable data will advance the cursor. Command bytes, and command byte data are non-displayable bytes, they will not advance the cursor.
-
-You can control the cursor using the **cursor control command**. To move the cursor, first send the cursor control byte (`0x79`), then send an 8-bit data byte with value between 0 and 3. A data value of 0 will set the cursor to position 1 (left-most), a value of 3 will set the cursor to the right-most digit.
+You can control the cursor using the cursor control command. To move the cursor, first send the cursor control byte `0x79`, then send an 8-bit data byte with **value between 0 and 3**. A data value of 0 will set the cursor to position 1 (left-most), a value of 3 will set the cursor to the right-most digit.
 
 ###Example: Using the Move Cursor Command
 To set the cursor to the second digit (the digit immediately left of the colon), send the following 2-byte sequence: `[0x79][0x01]`
@@ -74,6 +67,23 @@ If the data byte is outside the allowable range (0-3), the cursor command is ign
 Or, you can reset the cursor to position 1 by issuing the clear display command.
 
 ## <a name="decimal" id="decimal"></a>Decimal, Colon and Apostrophe Control
+This command gives you control over each of the four decimal points, the colon, and the apostrophe between digits 3 and 4.
+
+To turn on or off any of the decimal points first send the decimal control command `0x77` followed by a data byte.
+
+Each of the six least significant bytes of the **data byte** represent one decimal point (or two in the case of the colon). A 1 will turn the decimal point on, a 0 will turn it off. The most significant two bits in the data byte have no effect on the display.
+<table>
+<tr align="center"><td>Bit:</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+<tr align="center"><td>Segment:</td><td>X</td><td>X</td><td>Apostrophe</td><td>Colon</td><td>Digit 4</td><td>Digit 3</td><td>Digit 2</td><td>Digit 1</td></tr>
+</table>
+
+The following figure shows the bit representation for each decimal point (0 is the least significant bit):
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/decimal_bits_sm.png"\></p>
+
+**Note:** Because they're wired together inside the LED, the two decimal points cannot be individually controlled. Both will either be on or off.
+
+### Example: Turning on the colon, apostrophe, and far-right decimal point
+To turn on the colon, apostrophe, and far-right decimal point we need to set bits 4, 5, and 3, respectively. Our data byte will therefore be: `0b00111000`.
 
 ## <a name="brightness" id="brightness"></a>Brightness Control
 
