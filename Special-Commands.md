@@ -78,7 +78,7 @@ The following figure shows the bit representation for each decimal point (0 is t
 <tr align="center"><td>Bit:</td><td>7 (msb)</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 (lsb)</td></tr>
 <tr align="center"><td>Segment:</td><td>X</td><td>X</td><td>Apostrophe</td><td>Colon</td><td>Digit 4</td><td>Digit 3</td><td>Digit 2</td><td>Digit 1</td></tr>
 </table></div>
-<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/decimal_bits_sm.png"\>
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/decimal_bits_sm.png"\></p>
 
 **Note:** Because they're wired together inside the LED, the two decimal points cannot be individually controlled. Both will either be on or off.
 
@@ -93,8 +93,27 @@ So a two byte sequence of `0x77``0x38` should be sent.
 <font color=" #CC6600"><b>Serial</b></font>.<font color=" #CC6600">write</font>(0x77);  <font color=" #7E7E7E">// Decimal control command</font>
 <font color=" #CC6600"><b>Serial</b></font>.<font color=" #CC6600">write</font>(0b00111000);  <font color=" #7E7E7E">// Turns on colon, apostrophoe, and far-right decimal</font>
 </pre>
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/animation_decimals_md.gif"\></p>
 
 ## <a name="brightness" id="brightness"></a>Brightness Control
+The brightness of the display can be controlled via internal PWM.
+
+To control the brightness of the display, first send the special command character `0x7A`, followed by a data byte. The data byte can be any number **between 0 and 255**. 0 represents the dimmest setting, while 255 sets the display to its brightest.
+
+After the screen receives the brightness command, the brightness value is written into the processor's volatile memory. So the display will retain the same brightness level upon power cycling.
+
+**Note:** The brightness command will have no effect on the currently displayed values. The display will remain the same.
+
+### Example: Setting the display to its dimmest level
+To set the display to the dimmest possible setting, we need to send 0 for the data byte. The required two-byte stream would be: `0x7A``0x00`.
+
+**Sample Arduino Snippet (Serial Mode)**
+<pre>
+<font color="#7E7E7E">//&nbsp;...&nbsp;after&nbsp;initializing&nbsp;Serial&nbsp;at&nbsp;the&nbsp;correct&nbsp;baud&nbsp;rate...&nbsp;&nbsp;</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x7A);  <font color="#7E7E7E">// Brightness control command</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>((<font color="#CC6600">byte</font>) 0);  <font color="#7E7E7E">// dimmest value (must type-def 0)</font>
+</pre>
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/animation_brightness_md.gif"\></p>
 
 ## <a name="individual" id="individual"></a>Individual Segment Control
 
