@@ -28,7 +28,7 @@ Bytes of value 0-15 will display their hex equivalent (0-F) on the display. ASCI
 <a href="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/ASCII-table3.png"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/ASCII-table3_sm.png" /></a></p>
 Characters with no display mapping (the blank cells above) generate a blank digit. These 8-bit values will advance the cursor, but the previously active digit will not display anything.
 
-## Moving the Cursor
+## <a name="cursor" id="cursor"></a>Moving the Cursor
 When displayable data is received, the character is displayed at the current cursor position, and then the cursor progresses one spot forward. Upon displaying a character on the fourth digit (right-most), the cursor will progress to the first digit (left-most).
 
 In the example above (printing _12Ab_), we assumed the cursor was positioned at digit 1.
@@ -52,7 +52,7 @@ To set the cursor to the second digit (the digit immediately left of the colon),
 
 Or, you can reset the cursor to position 1 by issuing the clear display command...
 
-## Clearing the Display
+## <a name="clear" id="clear"></a>Clearing the Display
 The clear display command performs two functions:
 1. Clear the display - all LEDs, including segments and decimal points, are turned off.
 2. Reset the cursor to position 1, the left-most digit.
