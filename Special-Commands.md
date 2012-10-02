@@ -116,6 +116,21 @@ To set the display to the dimmest possible setting, we need to send 0 for the da
 <p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/animation_brightness_md.gif"\></p>
 
 ## <a name="individual" id="individual"></a>Individual Segment Control
+Single character control allows you to control each individual segment of each digit. Four different command bytes control each of the four digits:
+<div align="center"><table>
+<tr align="center"><td><b>Digit Position</b></td><td><b>Command Byte</b></td></tr>
+<tr align="center"><td>1</td><td>0x7B</td></tr>
+<tr align="center"><td>2</td><td>0x7C</td></tr>
+<tr align="center"><td>3</td><td>0x7D</td></tr>
+<tr align="center"><td>4</td><td>0x7E</td></tr>
+</table></div>
+Like the decimal command, the data byte uses individual bits to control each of the segments. The 7 least-significant bits control each of the segments, as diagrammed below:
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/digitControl_md.png"/></p>
+<div align="center"><table align="center">
+<tr align="center"><td>Bit:</td><td>7 (msb)</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 (lsb)</td></tr>
+<tr align="center"><td>Segment:</td><td>X</td><td>G</td><td>F</td><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td></tr>
+</table></div>
+The most significant bit has no effect on the display.
 
 ## <a name="baud" id="baud"></a>Baud Rate Configuration
 
