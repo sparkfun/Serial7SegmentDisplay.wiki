@@ -1,9 +1,7 @@
 This page will cover basic usage of the Serial 7-Segment Display. "Basic" as in how get the display to show number (0-9), and the limited characters and special characters it can display.
 
 ### Displaying Numbers
-Display data is written to the display as a single byte. Byte values from 0 to 15 are displayed respectively as 0-9 and A-F.
-
-The display also accepts display data in ASCII-coded format. ASCII 
+Display data is written to the display as a single byte. 8-bit values from 0 to 15 are displayed respectively as 0-9 and A-F. The display also accepts display data in ASCII-coded format.
 
 **For example**, to display _12AB_ any of the following 4-byte patterns would be acceptable:
 
@@ -13,7 +11,8 @@ The display also accepts display data in ASCII-coded format. ASCII
 
 Or any combination of binary and ASCII values could be used.
 
-On top of 0-9 and A-F, the following characters are also displayable. (Not all characters are displayable, the display does what it can with its limited resolution):
+Not all characters are displayable (the display does what it can with its limited resolution). Here's a table of byte values and the character's displayed:
+![Image?](http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/ASCII-table2_250.png)
 
 !!! TODO: Insert a table here or something !!!
 <table>
