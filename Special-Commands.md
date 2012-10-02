@@ -1,4 +1,12 @@
-This page will discuss the Serial 7-Segment Display's special commands: [clear display](Special-Commands#wiki-clear), [cursor control](Special-Commands#wiki-cursor), [decimal/colon/apostrophe control](Special-Commands#wiki-decimal), [brightness control](Special-Commands#wiki-brightness), [individual segment control](Special-Commands#wiki-individual), [baud rate configuration](Special-Commands#wiki-baud), [I2C address configuration](Special-Commands#wiki-i2cAddress), and [factory reset](Special-Commands#wiki-reset).
+This page will discuss the Serial 7-Segment Display's special commands: 
+1. [Clear display](Special-Commands#wiki-clear)
+2. [Cursor control](Special-Commands#wiki-cursor)
+3. [Decimal, colon, and apostrophe control](Special-Commands#wiki-decimal)
+4. [Brightness control](Special-Commands#wiki-brightness)
+5. [Individual segment control](Special-Commands#wiki-individual)
+6. [Baud rate configuration](Special-Commands#wiki-baud)
+7. [I2C address configuration](Special-Commands#wiki-i2cAddress)
+8. [Factory reset](Special-Commands#wiki-reset).
 
 ## <a name="clear" id="clear"></a>Clear Display
 
