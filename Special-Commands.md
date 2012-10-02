@@ -1,4 +1,5 @@
 This page will discuss the Serial 7-Segment Display's special commands: 
+
 1. [Clear display](Special-Commands#wiki-clear)
 2. [Cursor control](Special-Commands#wiki-cursor)
 3. [Decimal, colon, and apostrophe control](Special-Commands#wiki-decimal)
