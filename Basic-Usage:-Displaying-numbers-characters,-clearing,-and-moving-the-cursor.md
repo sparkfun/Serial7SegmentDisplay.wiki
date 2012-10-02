@@ -10,6 +10,7 @@ Display data is written to the display as a single byte. 8-bit values from 0 to 
 `[0x31][0x32][0x41][0x42]` (ASCII-code for '1', '2', 'a', 'b')
 
 Or any combination of binary and ASCII values could be used.
+<p align="center">![12AB Animation](http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/animation_12ab_md.gif)</p>
 
 Not all characters are displayable (the display does what it can with its limited resolution). Here's a table of byte values and the character's displayed:
 
@@ -18,12 +19,8 @@ Not all characters are displayable (the display does what it can with its limite
 
 Characters with no display mapping (the blank cells above) generate a blank digit. These 8-bit values will advance the cursor, but they will not display anything.
 
-<table>
-<tr>
-<td> 0 </td>
-<td> 1 </td>
-</tr>
-</table>
 ### Moving the Cursor
+When displayable data is received, the character is displayed at the current cursor position, and then the cursor progresses one spot forward. Upon displaying a character on the fourth digit (right-most), the cursor will progress to the first digit (left-most).
+
 
 ### Clearing the Display
