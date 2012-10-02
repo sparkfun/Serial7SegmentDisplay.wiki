@@ -1,6 +1,6 @@
 This page will cover basic usage of the Serial 7-Segment Display. "Basic" as in how get the display to show number (0-9), and the limited characters and special characters it can display. Also covered are two of the more fundamental commands: cursor control and clear display.
 
-## Displaying Numbers<a name="display"></a>
+## <a name="display" id="display"></a>Displaying Numbers
 Display data is written to the display as a single byte. 8-bit values from 0 to 15 are displayed respectively as 0-9 and A-F. The display also accepts display data in ASCII-coded format.
 
 ### Example: Display _12Ab_ 
