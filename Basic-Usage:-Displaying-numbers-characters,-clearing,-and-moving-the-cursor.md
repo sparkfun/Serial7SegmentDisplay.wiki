@@ -12,9 +12,12 @@ Display data is written to the display as a single byte. 8-bit values from 0 to 
 Or any combination of binary and ASCII values could be used.
 
 Not all characters are displayable (the display does what it can with its limited resolution). Here's a table of byte values and the character's displayed:
-![Image?](http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/ASCII-table2_250.png)
 
-!!! TODO: Insert a table here or something !!!
+<p align="center">Click to embiggen:<br>
+<a href="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/ASCII-table3.png"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/ASCII-table3_sm.png" /></a></p>
+
+Characters with no display mapping (the blank cells above) generate a blank digit. These 8-bit values will advance the cursor, but they will not display anything.
+
 <table>
 <tr>
 <td> 0 </td>
