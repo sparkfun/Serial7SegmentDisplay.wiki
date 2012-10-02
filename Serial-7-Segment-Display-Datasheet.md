@@ -10,7 +10,7 @@ The Serial 7-Segment Display turns the massive amount pins necessary to control 
 * Individual segment control for each digit
 * Arduino-Compatible! This project is written in Arduino, for the ATmega328 microprocessor. Serial 7-Segment Displays come with a bootloader, and can be interfaced with a standard FTDI Cable/Breakout to program the board.
 
-# Wiki Links:
+# Datasheet Links:
 * (TODO) Hardware Specifications (Electrical Characteristics)
 * (TODO) Interface Specifications (UART, SPI, I2C)
 * (TODO) [Basic Usage - Displaying Numbers and Characters](https://github.com/jimblom/Serial7SegmentDisplay/wiki/Basic-Usage)
