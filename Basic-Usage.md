@@ -50,6 +50,8 @@ To set the cursor to the second digit (the digit immediately left of the colon),
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(7);    <font color="#7E7E7E">// Write a 7, should be displayed on 2nd digit</font>
 </pre>
 
+If the data byte is outside the allowable range (0-3), the cursor command is ignored.
+
 Or, you can reset the cursor to position 1 by issuing the clear display command...
 
 ## <a name="clear" id="clear"></a>Clearing the Display
