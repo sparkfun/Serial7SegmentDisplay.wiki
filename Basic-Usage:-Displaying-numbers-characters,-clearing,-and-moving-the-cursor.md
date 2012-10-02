@@ -23,8 +23,23 @@ When displayable data is received, the character is displayed at the current cur
 
 In the example above (printing _12Ab_), we assumed the cursor was positioned at digit 1.
 <p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/animation_12ab_md.gif" /></p>
-In this case, the next displayable byte received would overwrite the _1_.
+In this case, the next displayable byte received would overwrite the _1_ at position 1.
 
-Or, you can reset the cursor to position 1 by issuing the reset command...
+Only displayable data will advance the cursor. Command bytes, and command byte data are non-displayable bytes, they will not advance the cursor.
+
+You can control the cursor using the **cursor control command**. To move the cursor, first send the cursor control byte (`0x79`), then send an 8-bit data byte with value between 0 and 3. A data value of 0 will set the cursor to position 1 (left-most), a value of 3 will set the cursor to the right-most digit.
+
+**For example**, to set the cursor to the second digit (the digit immediately left of the colon), send the following 2-byte sequence: `[0x79][0x01]`
+
+Or, you can reset the cursor to position 1 by issuing the clear display command...
 
 ### Clearing the Display
+The clear display command performs two functions:
+1. Clear the display - all LEDs, including segments and decimal points, are turned off.
+2. Reset the cursor to position 1, the left-most digit.
+
+The clear display command byte is `0x76`.
+
+There is no data byte, so any displayable data sent after the clear display command will be displayed on digit 1.
+
+**Note:** The clear display command byte value is equivalent to the ASCII value for the 'v' character. This value was chosen because 'v' is not all that displayable on a 7-segment display.
