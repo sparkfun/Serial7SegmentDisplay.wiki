@@ -35,7 +35,7 @@ The clear display command byte is `0x76`.
 There is no data byte, so any displayable data sent after the clear display command will be displayed on digit 1.
 
 **Arduino Sample Snippet (Serial Mode):**
-In the above example, we can't be guaranteed that the cursor is at position 1. To ensure that it is, we can use the clear display command before sending our data.
+To make the display read _12Ab_., we can't be guaranteed that the cursor is at position 1. To ensure that it is, we can use the clear display command before sending our data.
 <pre>
 <font color="#7E7E7E">//&nbsp;...&nbsp;after&nbsp;initializing&nbsp;Serial&nbsp;at&nbsp;the&nbsp;correct&nbsp;baud&nbsp;rate...&nbsp;&nbsp;</font>
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x76);  <font color="#7E7E7E">// Clear display command, resets cursor</font>
