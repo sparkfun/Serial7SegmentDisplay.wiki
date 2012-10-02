@@ -13,7 +13,7 @@ The Serial 7-Segment Display turns the massive amount pins necessary to control 
 # Datasheet Links:
 * (TODO) Hardware Specifications (Electrical Characteristics)
 * (TODO) Interface Specifications (UART, SPI, I2C)
-* (TODO) [Basic Usage - Displaying Numbers and Characters](https://github.com/jimblom/Serial7SegmentDisplay/wiki/Basic-Usage:-Displaying-numbers-characters,-clearing,-and-moving-the-cursor)
+* (TODO) [Basic Usage - Displaying Numbers and Characters, Clearing, Cursor Control](Basic-Usage)
 * (TODO) Special Commands - Reset, Decimal, Cursor, Brightness, Baud, TWI address, and Individual segment control
 * (TODO) Example Usages - Arduino Example Code (SPI and I2C)
 * (TODO) Customizing the Display - Uploading an Arduino Sketch
