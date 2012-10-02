@@ -72,18 +72,27 @@ This command gives you control over each of the four decimal points, the colon, 
 To turn on or off any of the decimal points first send the decimal control command `0x77` followed by a data byte.
 
 Each of the six least significant bytes of the **data byte** represent one decimal point (or two in the case of the colon). A 1 will turn the decimal point on, a 0 will turn it off. The most significant two bits in the data byte have no effect on the display.
-<table>
-<tr align="center"><td>Bit:</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
-<tr align="center"><td>Segment:</td><td>X</td><td>X</td><td>Apostrophe</td><td>Colon</td><td>Digit 4</td><td>Digit 3</td><td>Digit 2</td><td>Digit 1</td></tr>
-</table>
 
 The following figure shows the bit representation for each decimal point (0 is the least significant bit):
-<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/decimal_bits_sm.png"\></p>
+<div align="center"><table align="center">
+<tr align="center"><td>Bit:</td><td>7 (msb)</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 (lsb)</td></tr>
+<tr align="center"><td>Segment:</td><td>X</td><td>X</td><td>Apostrophe</td><td>Colon</td><td>Digit 4</td><td>Digit 3</td><td>Digit 2</td><td>Digit 1</td></tr>
+</table></div>
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/decimal_bits_sm.png"\>
 
 **Note:** Because they're wired together inside the LED, the two decimal points cannot be individually controlled. Both will either be on or off.
 
 ### Example: Turning on the colon, apostrophe, and far-right decimal point
-To turn on the colon, apostrophe, and far-right decimal point we need to set bits 4, 5, and 3, respectively. Our data byte will therefore be: `0b00111000`.
+To turn on the colon, apostrophe, and far-right decimal point we need to set bits 4, 5, and 3, respectively. Our data byte will therefore be: `0b00111000` (ie. hex `0x38`, or decimal `56`).
+
+So a two byte sequence of `0x77``0x38` should be sent.
+
+**Sample Arduino Snippet (Serial mode)**
+<pre>
+<font color=" #7E7E7E">//&nbsp;...&nbsp;after&nbsp;initializing&nbsp;Serial&nbsp;at&nbsp;the&nbsp;correct&nbsp;baud&nbsp;rate...&nbsp;&nbsp;</font>
+<font color=" #CC6600"><b>Serial</b></font>.<font color=" #CC6600">write</font>(0x77);  <font color=" #7E7E7E">// Decimal control command</font>
+<font color=" #CC6600"><b>Serial</b></font>.<font color=" #CC6600">write</font>(0b00111000);  <font color=" #7E7E7E">// Turns on colon, apostrophoe, and far-right decimal</font>
+</pre>
 
 ## <a name="brightness" id="brightness"></a>Brightness Control
 
