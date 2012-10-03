@@ -1,0 +1,1 @@
+Interface specifications - serial, SPI, I2C details (TODO)
