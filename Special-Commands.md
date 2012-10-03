@@ -131,6 +131,28 @@ Like the decimal command, the data byte uses individual bits to control each of 
 <tr align="center"><td>Segment:</td><td>X</td><td>G</td><td>F</td><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td></tr>
 </table></div>
 The most significant bit has no effect on the display.
+### Example: Making wacky displays
+Maybe you've got a hankering to create some sort of knock-off [_Predator_ self-destruct clock](http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/predator2-sef-destruct.jpg)? And need to create a new numeral system:
+<p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/individualExample_md.png"/></p>
+The display example above would require the following byte sequence:  
+`0x7B``0b01100010` <--- Will set digit 1's B, F, and G segments  
+`0x7C``0b00011011` <--- Will set digit 2's A, B, D, and E segments  
+`0x7D``0b00101110` <--- Will set digit 3's B, C, D, and F segments  
+`0x7E``0b01010011` <--- Will set digit 4's A, B, E, and G segments  
+
+**Arduino Sample Snippet (Serial Mode):**
+<pre>
+<font color="#7E7E7E">//&nbsp;...&nbsp;after&nbsp;initializing&nbsp;Serial&nbsp;at&nbsp;the&nbsp;correct&nbsp;baud&nbsp;rate..</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'v'</font>);  <font color="#7E7E7E">// Clear the display</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x7B);  <font color="#7E7E7E">// Digit 1 control</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0b01100010);  <font color="#7E7E7E">// set segments B, F, G</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x7C);  <font color="#7E7E7E">// Digit 2 control</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0b00011011);  <font color="#7E7E7E">// set segments A, B, D, E</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x7D);  <font color="#7E7E7E">// Digit 3 control</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0b00101110);  <font color="#7E7E7E">// set segments B, C, D, F</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x7E);  <font color="#7E7E7E">// Digit 4 control</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0b01010011);  <font color="#7E7E7E">// set segments A, B, E, G</font>
+</pre>
 
 ## <a name="baud" id="baud"></a>Baud Rate Configuration
 
