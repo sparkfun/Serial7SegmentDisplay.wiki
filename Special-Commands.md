@@ -235,7 +235,7 @@ The following lines of Arduino code have come in handy, when you need to bring t
 <font color="#CC6600">for</font> (<font color="#CC6600">int</font> i=0; i&lt;12; i++)
 {
 &nbsp;&nbsp;<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">begin</font>(baudRates[i]);  <font color="#7E7E7E">// Set new baud rate</font>
-&nbsp;&nbsp;<font color="#CC6600">delay</font>(10);  <font color="#7E7E7E">// Arduino need s a moment to setup serial</font>
+&nbsp;&nbsp;<font color="#CC6600">delay</font>(10);  <font color="#7E7E7E">// Arduino needs a moment to setup serial</font>
 &nbsp;&nbsp;<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x81);  <font color="#7E7E7E">// Send factory reset command</font>
 }
 
@@ -249,5 +249,5 @@ The following lines of Arduino code have come in handy, when you need to bring t
 </pre>
 
 Jump around!
-* [Datasheet HomePage]()
+* [Datasheet HomePage](Serial-7-Segment-Display-Datasheet)
 * [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
