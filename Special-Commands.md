@@ -248,6 +248,7 @@ The following lines of Arduino code have come in handy, when you need to bring t
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'t'</font>);
 </pre>
 
+The factory reset command is sent from all possible baud rates. The display should show _teSt_ once properly configured to 9600 bps.
 ***
 
 Jump around!
