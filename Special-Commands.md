@@ -216,4 +216,38 @@ It may be handy to send this command in Serial mode. Before connecting the displ
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x42);  <font color="#7E7E7E">// Set 7-bit address to 0x42</font>
 </pre>
 
-## <a name="reset" id="reset"></a>Factory Reset
+## <a name="reset" id="reset"></a>Factory Reset (0x81)
+If your display is unresponsive (usually this is due to an unknown baud rate setting), try using the factory reset command: `0x81`. This command does not have a trailing data byte. 
+
+After receiving this command, the display performs three actions:  
+1. Set the baud rate to 9600 bps. This setting is saved in volatile memory.
+2. Set the I2C address to the default 0x71. This is saved in volatile memory too.
+3. Rest the brightness to 100%. Again, stored in volatile memory.
+
+###Example: Recovering from an unknown baud rate
+The most common problem with these displays is when they're accidentally configured to an undesired baud rate. They become unresponsive to the expected baud rate, and because this setting is stored in memory it can be hard to recover from. **Side-note**: If you have the display connected to your Arduino's hardware serial pins, which are also used to program the board, there's a chance the display could receive commands - like baud setting - that weren't meant for it.
+
+The following lines of Arduino code have come in handy, when you need to bring the display back to its default setting:
+
+<pre>
+<font color="#CC6600">int</font> baudRates[12] = {2400, 4800, 9600, 14400, 19200, 38400, 
+57600,&nbsp;7600,&nbsp;115200,&nbsp;250000,&nbsp;500000,&nbsp;1000000};
+<font color="#CC6600">for</font> (<font color="#CC6600">int</font> i=0; i&lt;12; i++)
+{
+&nbsp;&nbsp;<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">begin</font>(baudRates[i]);  <font color="#7E7E7E">// Set new baud rate</font>
+&nbsp;&nbsp;<font color="#CC6600">delay</font>(10);  <font color="#7E7E7E">// Arduino need s a moment to setup serial</font>
+&nbsp;&nbsp;<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x81);  <font color="#7E7E7E">// Send factory reset command</font>
+}
+
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">begin</font>(9600);
+<font color="#CC6600">delay</font>(10);  <font color="#7E7E7E">// Arduino needs a moment to setup serial</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x76);  <font color="#7E7E7E">// Clear the display</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'t'</font>);
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'e'</font>);
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'s'</font>);
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'t'</font>);
+</pre>
+
+Jump around!
+* [Datasheet HomePage]()
+* [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
