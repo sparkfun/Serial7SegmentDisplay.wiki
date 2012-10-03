@@ -9,3 +9,5 @@ The Serial 7-Segment Display's electrical characteristics can mostly be derived 
 </table></div>
 
 ##Current ratings
+
+##LED Characteristics
