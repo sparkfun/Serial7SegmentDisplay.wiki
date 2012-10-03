@@ -248,6 +248,8 @@ The following lines of Arduino code have come in handy, when you need to bring t
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'t'</font>);
 </pre>
 
+***
+
 Jump around!
 * [Datasheet HomePage](Serial-7-Segment-Display-Datasheet)
 * [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
