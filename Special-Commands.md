@@ -25,6 +25,8 @@ First, a quick breakdown of the commands, their control byte and any data bytes:
 <tr align="center"><td>Factory reset</td><td>0x80</td><td>None</td></tr>
 </table>
 
+These commands can be sent to the display using any of the three communication methods (serial, SPI, I2C). For ease of understanding, Arduino examples are shown using serial.
+
 ## <a name="clear" id="clear"></a>Clear Display
 The clear display command performs two functions:
 1. Clear the display - all LEDs, including segments and decimal points, are turned off.
@@ -74,10 +76,12 @@ To turn on or off any of the decimal points first send the decimal control comma
 Each of the six least significant bytes of the **data byte** represent one decimal point (or two in the case of the colon). A 1 will turn the decimal point on, a 0 will turn it off. The most significant two bits in the data byte have no effect on the display.
 
 The following figure shows the bit representation for each decimal point (0 is the least significant bit):
-<div align="center"><table align="center">
+<div align="center">
+<table align="center">
 <tr align="center"><td>Bit:</td><td>7 (msb)</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 (lsb)</td></tr>
 <tr align="center"><td>Segment:</td><td>X</td><td>X</td><td>Apostrophe</td><td>Colon</td><td>Digit 4</td><td>Digit 3</td><td>Digit 2</td><td>Digit 1</td></tr>
-</table></div>
+</table>
+</div>
 <p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/decimal_bits_sm.png"\></p>
 
 **Note:** Because they're wired together inside the LED, the two decimal points cannot be individually controlled. Both will either be on or off.
@@ -123,27 +127,34 @@ Single character control allows you to control each individual segment of each d
 <tr align="center"><td>2</td><td>0x7C</td></tr>
 <tr align="center"><td>3</td><td>0x7D</td></tr>
 <tr align="center"><td>4</td><td>0x7E</td></tr>
-</table></div>
+</table>
+</div>
+
 Like the decimal command, the data byte uses individual bits to control each of the segments. The 7 least-significant bits control each of the segments, as diagrammed below:
 <p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/digitControl_md.png"/></p>
-<div align="center"><table align="center">
+
+<div align="center">
+<table align="center">
 <tr align="center"><td>Bit:</td><td>7 (msb)</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 (lsb)</td></tr>
 <tr align="center"><td>Segment:</td><td>X</td><td>G</td><td>F</td><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td></tr>
-</table></div>
+</table>
+</div>
+
 The most significant bit has no effect on the display.
+
 ### Example: Making wacky displays
 Maybe you've got a hankering to create some sort of knock-off [_Predator_ self-destruct clock](http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/predator2-sef-destruct.jpg)? And need to create a new numeral system:
 <p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/individualExample_md.png"/></p>
-The display example above would require the following byte sequence:  
-`0x7B``0b01100010` <--- Will set digit 1's B, F, and G segments  
-`0x7C``0b00011011` <--- Will set digit 2's A, B, D, and E segments  
-`0x7D``0b00101110` <--- Will set digit 3's B, C, D, and F segments  
-`0x7E``0b01010011` <--- Will set digit 4's A, B, E, and G segments  
+The display example above would require the following byte sequence:<br>
+`0x7B``0b01100010` <--- Will set digit 1's B, F, and G segments<br>
+`0x7C``0b00011011` <--- Will set digit 2's A, B, D, and E segments<br>
+`0x7D``0b00101110` <--- Will set digit 3's B, C, D, and F segments<br>
+`0x7E``0b01010011` <--- Will set digit 4's A, B, E, and G segments<br>
 
 **Arduino Sample Snippet (Serial Mode):**
 <pre>
 <font color="#7E7E7E">//&nbsp;...&nbsp;after&nbsp;initializing&nbsp;Serial&nbsp;at&nbsp;the&nbsp;correct&nbsp;baud&nbsp;rate..</font>
-<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">'v'</font>);  <font color="#7E7E7E">// Clear the display</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(<font color="#006699">0x76</font>);  <font color="#7E7E7E">// Clear the display</font>
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x7B);  <font color="#7E7E7E">// Digit 1 control</font>
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0b01100010);  <font color="#7E7E7E">// set segments B, F, G</font>
 <font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x7C);  <font color="#7E7E7E">// Digit 2 control</font>
@@ -155,7 +166,54 @@ The display example above would require the following byte sequence:
 </pre>
 
 ## <a name="baud" id="baud"></a>Baud Rate Configuration
+By default the display's baud rate is set to 9600bps. This can be configured using the baud rate configuration command: `0x7F`.
 
-## <a name="i2cAddress" id="i2cAddress"></a>I2C Address Configuration
+This command should be followed by a single data byte, between 0 and 11. The following table matches the data byte value with the corresponding baud rate setting:
+
+<div align="center">
+<table align="center">
+<tr align="center"><td><b>Data Byte Value</b></td><td><b>Baud rate setting (bps)</b></td></tr>
+<tr align="center"><td>0</td><td>2400</td></tr>
+<tr align="center"><td>1</td><td>4800</td></tr>
+<tr align="center"><td>2</td><td>9600</td></tr>
+<tr align="center"><td>3</td><td>14400</td></tr>
+<tr align="center"><td>4</td><td>19200</td></tr>
+<tr align="center"><td>5</td><td>38400</td></tr>
+<tr align="center"><td>6</td><td>57600</td></tr>
+<tr align="center"><td>7</td><td>76800</td></tr>
+<tr align="center"><td>8</td><td>115200</td></tr>
+<tr align="center"><td>9</td><td>250000</td></tr>
+<tr align="center"><td>10</td><td>500000</td></tr>
+<tr align="center"><td>11</td><td>1000000</td></tr>
+</table>
+</div>
+
+YMMV with the higher baud rates (higher than 57600), where the error increases significantly.
+
+Once the baud rate command is received, and accepted, the value is stored in **volatile memory**. The display will retain this baud setting even upon losing and regaining power, until it is changed again.
+
+**Note:** Data byte values out of the 0-11 range will cause the baud rate configuration command to be ignored.
+
+Setting the baud rate does not clear the display or reset the cursor.
+
+## <a name="i2cAddress" id="i2cAddress"></a>I2C Address Configuration (0x80)
+If you're using more than one display on the same I2C bus, you'll need to change at least one of their addresses. The I2C address configuration command is `0x80`.
+
+A single data byte should follow the command. The data byte will represent the devices _new_ I2C address. 7-bit values between 0x01 and 0x7E (1-126) are acceptable. Any values outside this range will be ignored.
+
+Once the I2C address command and a valid data byte have been received, the new I2C address will be stored in **volatile memory**. This means the display will retain its new I2C address even up power cycling.
+
+###Example: Setting the I2C Address to 0x42
+The following two-byte sequence could be used to set the display's address to 0x42: `0x80``0x42`.
+
+It may be handy to send this command in Serial mode. Before connecting the display to your I2C bus.
+
+**Sample Arduino Snippet (Serial Mode)**
+
+<pre>
+<font color="#7E7E7E">//&nbsp;...&nbsp;after&nbsp;initializing&nbsp;Serial&nbsp;at&nbsp;the&nbsp;correct&nbsp;baud&nbsp;rate..</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x80);  <font color="#7E7E7E">// I2C Address Config command</font>
+<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">write</font>(0x42);  <font color="#7E7E7E">// Set 7-bit address to 0x42</font>
+</pre>
 
 ## <a name="reset" id="reset"></a>Factory Reset
