@@ -104,7 +104,7 @@ The brightness of the display can be controlled via internal PWM.
 
 To control the brightness of the display, first send the special command character `0x7A`, followed by a data byte. The data byte can be any number **between 0 and 255**. 0 represents the dimmest setting, while 255 sets the display to its brightest.
 
-After the screen receives the brightness command, the brightness value is written into the processor's volatile memory. So the display will retain the same brightness level upon power cycling.
+After the screen receives the brightness command, the brightness value is written into the processor's non-volatile memory. So the display will retain the same brightness level upon power cycling.
 
 **Note:** The brightness command will have no effect on the currently displayed values. The display will remain the same.
 
@@ -190,7 +190,7 @@ This command should be followed by a single data byte, between 0 and 11. The fol
 
 YMMV with the higher baud rates (higher than 57600), where the error increases significantly.
 
-Once the baud rate command is received, and accepted, the value is stored in **volatile memory**. The display will retain this baud setting even upon losing and regaining power, until it is changed again.
+Once the baud rate command is received, and accepted, the value is stored in **non-volatile memory**. The display will retain this baud setting even upon losing and regaining power, until it is changed again.
 
 **Note:** Data byte values out of the 0-11 range will cause the baud rate configuration command to be ignored.
 
@@ -201,7 +201,7 @@ If you're using more than one display on the same I2C bus, you'll need to change
 
 A single data byte should follow the command. The data byte will represent the devices _new_ I2C address. 7-bit values between 0x01 and 0x7E (1-126) are acceptable. Any values outside this range will be ignored.
 
-Once the I2C address command and a valid data byte have been received, the new I2C address will be stored in **volatile memory**. This means the display will retain its new I2C address even up power cycling.
+Once the I2C address command and a valid data byte have been received, the new I2C address will be stored in **non-volatile memory**. This means the display will retain its new I2C address even up power cycling.
 
 ###Example: Setting the I2C Address to 0x42
 The following two-byte sequence could be used to set the display's address to 0x42: `0x80``0x42`.
@@ -220,9 +220,9 @@ It may be handy to send this command in Serial mode. Before connecting the displ
 If your display is unresponsive (usually this is due to an unknown baud rate setting), try using the factory reset command: `0x81`. This command does not have a trailing data byte. 
 
 After receiving this command, the display performs three actions:  
-1. Set the baud rate to 9600 bps. This setting is saved in volatile memory.
-2. Set the I2C address to the default 0x71. This is saved in volatile memory too.
-3. Rest the brightness to 100%. Again, stored in volatile memory.
+1. Set the baud rate to 9600 bps. This setting is saved in non-volatile memory.
+2. Set the I2C address to the default 0x71. This is saved in non-volatile memory too.
+3. Rest the brightness to 100%. Again, stored in non-volatile memory.
 
 ###Example: Recovering from an unknown baud rate
 The most common problem with these displays is when they're accidentally configured to an undesired baud rate. They become unresponsive to the expected baud rate, and because this setting is stored in memory it can be hard to recover from. **Side-note**: If you have the display connected to your Arduino's hardware serial pins, which are also used to program the board, there's a chance the display could receive commands - like baud setting - that weren't meant for it.
