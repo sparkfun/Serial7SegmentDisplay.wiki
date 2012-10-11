@@ -7,7 +7,7 @@ This page will discuss the Serial 7-Segment Display's special commands:
 5. [Individual segment control](Special-Commands#wiki-individual)
 6. [Baud rate configuration](Special-Commands#wiki-baud)
 7. [I2C address configuration](Special-Commands#wiki-i2cAddress)
-8. [Factory reset](Special-Commands#wiki-reset).
+8. [Factory reset](Special-Commands#wiki-reset)
 
 First, a quick breakdown of the commands, their control byte and any data bytes:
 <table align="center">
@@ -188,7 +188,7 @@ This command should be followed by a single data byte, between 0 and 11. The fol
 </table>
 </div>
 
-YMMV with the higher baud rates (higher than 57600), where the error increases significantly.
+Your mileage may vary (YMMV) with the higher baud rates (higher than 57600), where the error increases significantly.
 
 Once the baud rate command is received, and accepted, the value is stored in **non-volatile memory**. The display will retain this baud setting even upon losing and regaining power, until it is changed again.
 
