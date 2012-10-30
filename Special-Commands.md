@@ -249,11 +249,6 @@ The following lines of Arduino code have come in handy, when you need to bring t
 </pre>
 
 The factory reset command is sent from all possible baud rates. The display should show _teSt_ once properly configured to 9600 bps.
-***
-
-Jump around!
-* [Datasheet HomePage](Serial-7-Segment-Display-Datasheet)
-* [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
 
 ***
 
