@@ -8,6 +8,14 @@ The Serial 7-Segment Display's electrical characteristics can mostly be derived 
 <tr align="center"><td>Operating voltage</td><td>2.4V</td><td></td><td>6.0V</td></tr>
 </table></div>
 
+## Operating characteristics
+<div align="center"><table>
+<tr align="center"><td><b>Parameter</b></td><td><b>Min</b></td><td><b>Typ.</b></td><td><b>Max</b></td></tr>
+<tr align="center"><td>Supply voltage</td><td>2.4V</td><td>3.3-5V</td><td>5.5V</td></tr>
+<tr align="center"><td>Supply current (Vcc=3.3V)</td><td>3.8mA</td><td></td><td>7.9mA</td></tr>
+<tr align="center"><td>Supply current (Vcc=5V)</td><td>6.9mA</td><td></td><td>14.1mA</td></tr>
+</table></div>
+
 ##Current ratings
 
 ##LED Characteristics
