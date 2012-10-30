@@ -14,6 +14,8 @@ The overall dimensions of the Serial 7-Segment Display are **1.6 x 0.9 inches**.
 
 All through-hole pins on the display are spaced by a breadboard standard 0.1 inches.
 
+The LED display itself is centered on the back side of the Serial 7-Segment Display. The digit height is 0.39", and overall the display is 1.58 x 0.5". The display is 0.276" tall.
+
 ## Absolute maximum ratings
 <div align="center"><table>
 <tr align="center"><td><b>Parameter</b></td><td><b>Min</b></td><td><b>Typ.</b></td><td><b>Max</b></td></tr>
