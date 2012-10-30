@@ -16,6 +16,5 @@ The Serial 7-Segment Display's electrical characteristics can mostly be derived 
 <tr align="center"><td>Supply current (Vcc=5V)</td><td>6.9mA</td><td></td><td>14.1mA</td></tr>
 </table></div>
 
-##Current ratings
-
 ##LED Characteristics
+(TODO)
