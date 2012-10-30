@@ -3,6 +3,8 @@ This page will cover basic usage of the Serial 7-Segment Display. "Basic" as in 
 ## <a name="display" id="display"></a>Displaying Numbers
 Display data is written to the display as a single byte. 8-bit values from 0 to 15 are displayed respectively as 0-9 and A-F. The display also accepts display data in ASCII-coded format.
 
+<div align="center"><img src="https://dlnmh9ip6v2uc.cloudfront.net/images/products/1/1/4/4/1/7_segment_display_-_RED_small.jpg"><img src="https://dlnmh9ip6v2uc.cloudfront.net/images/products/1/1/4/4/3/7_segment_display_-_YELLOW_small.jpg"><img src="https://dlnmh9ip6v2uc.cloudfront.net/images/products/1/1/4/4/0/7_segment_display_-_GREEN_small.jpg"><img src="https://dlnmh9ip6v2uc.cloudfront.net/images/products/1/1/4/4/2/7_segment_display_-_BLUE_small.jpg"></div>
+
 ### Example: Display _12Ab_ 
 
 To display _12Ab_, any of the following 4-byte patterns would be acceptable:
