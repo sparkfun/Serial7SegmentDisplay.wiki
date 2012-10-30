@@ -1,4 +1,18 @@
-The Serial 7-Segment Display's electrical characteristics can mostly be derived from the ATmega328's datasheet or the datasheet for the LED.
+All pins on the Serial 7-Segment display are through-hole and labeled on the silkscreen:
+<div align="center"><a href="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/pinout_large.png"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/pinout_medium.png"></a></div>
+
+* The power pins - *VCC* (also labeled in space-limited spots as *+*) and *GND* (also *-*) are the power inputs to the Serial 7-Segment Display. These inputs are **unregulated**; see the section below for a discussion of voltage limits on these pins.
+* The serial input pins for both serial and SPI communication modes are located on the top header. Serial uses only the *RX* pin. SPI requires connections to *SS*, *SDI*, and *SCK*.
+* SDA, SCL, VCC (+) and GND (-) are all broken out twice - on each of the sides of the display - to allow for multiple displays to be linked together.
+* A set of six pins from *DTR* to *-* on one side of the display form the **serial programming header**, also known as an FTDI header. These pins can be interfaced with an FTDI Basic ([3.3V](https://www.sparkfun.com/products/9873) or [5V](https://www.sparkfun.com/products/9716)) or an [FTDI Cable](https://www.sparkfun.com/products/9718) to both supply power to the display and work for serial programming from the Arduino IDE.
+* *A6* and *A7* - Arduino-ized labels for the ATmega328's ADC6 and ADC7 pins - are broken out, but have no functionality with the current firmware release. Eventually we hope to add features like counter and 10-bit ADC display modes. These pins can be used in Arduino code as analog inputs only.
+
+## Physical Dimensions
+The overall dimensions of the Serial 7-Segment Display are **1.6 x 0.9 inches**.
+
+<div align="center"><a href="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/dimensions_large.png"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/dimensions_medium.png"></a></div>
+
+All through-hole pins on the display are spaced by a breadboard standard 0.1 inches.
 
 ## Absolute maximum ratings
 <div align="center"><table>
@@ -7,6 +21,8 @@ The Serial 7-Segment Display's electrical characteristics can mostly be derived 
 <tr align="center"><td>Storage temperature</td><td>-30&#176;C</td><td></td><td>+85&#176;C</td></tr>
 <tr align="center"><td>Operating voltage</td><td>2.4V</td><td></td><td>6.0V</td></tr>
 </table></div>
+
+*Note:* The Serial 7-Segment Display's electrical characteristics can mostly be derived from the ATmega328's datasheet or the datasheet for the LED.
 
 ## Operating characteristics
 <div align="center"><table>
