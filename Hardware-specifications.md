@@ -7,6 +7,11 @@ All pins on the Serial 7-Segment display are through-hole and labeled on the sil
 * A set of six pins from *DTR* to *-* on one side of the display form the **serial programming header**, also known as an FTDI header. These pins can be interfaced with an FTDI Basic ([3.3V](https://www.sparkfun.com/products/9873) or [5V](https://www.sparkfun.com/products/9716)) or an [FTDI Cable](https://www.sparkfun.com/products/9718) to both supply power to the display and work for serial programming from the Arduino IDE.
 * *A6* and *A7* - Arduino-ized labels for the ATmega328's ADC6 and ADC7 pins - are broken out, but have no functionality with the current firmware release. Eventually we hope to add features like counter and 10-bit ADC display modes. These pins can be used in Arduino code as analog inputs only.
 
+## Board Design Files
+The Serial 7-Segment Display's **schematic** is available in [pdf](http://dlnmh9ip6v2uc.cloudfront.net/datasheets/Components/LED/Serial-7-Segment-Display-v31.pdf) and in its Eagle format [right here in this repository](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/hardware).
+
+The PCB design is available in the hardware folder of [this repository](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/hardware).
+
 ## Physical Dimensions
 The overall dimensions of the Serial 7-Segment Display are **1.6 x 0.9 inches**.
 
