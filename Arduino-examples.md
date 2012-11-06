@@ -1,4 +1,4 @@
-Arduino example code for SPI and I2C control
+We've written loads of example sketches that explain how to interface an Arduino with a Serial 7-Segment Display. You can find them in the [firmware/Serial 7-Segment Display/Arduino_Examples](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples) folder of this repo.
 
 ***
 
