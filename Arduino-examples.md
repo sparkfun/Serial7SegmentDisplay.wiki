@@ -31,13 +31,39 @@ This example code shows how to control the baud rate and other settings on the S
 Did you set your Serial7Segment display to a baud rate you don't know? This example sketch should get you fixed up! This example code sends the [factory reset command](http://github.com/sparkfun/Serial7SegmentDisplay/wiki/Special-Commands#wiki-reset) at 12 different baud rates.
 
 ## SPI Examples
+These examples show how to use the display over SPI. Both examples use the Arduino [SPI library](http://www.arduino.cc/en/Reference/SPI).
+
+Because we use the SPI library, you'll need to connect the Arduino's hardware SPI pins to the display.
+<div align="center"><table>
+<tr align="center"><td><b>Arduino Pin</b></td><td><b>Serial 7-Segment Display Pin</b></td></tr>
+<tr align="center"><td>10 (CS)</td><td>SS (with a bar over it)</td></tr>
+<tr align="center"><td>11 (MOSI)</td><td>SDI</td></tr>
+<tr align="center"><td>13 (SCK)</td><td>SCK</td></tr>
+<tr align="center"><td>5V</td><td>VCC</td></tr>
+<tr align="center"><td>GND</td><td>GND</td></tr>
+</table></div>
+Connecting the displays *SDO* pin to MISO (12) on the Arduino is not required. Communication only goes one way - from Arduino (master) to display (slave).
+
 ### [S7S_Example_SPI_Basic](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Basic)
-### [S7S_Example_SPI_Settings](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Settings)
+This is example code that shows how to send data over SPI to the display.
+### [S7S_Example_SPI_Settings]
+(https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Settings)
+This is example code that shows how to send data over SPI to the display.
 
 ## I2C Examples
 The following examples show how to use Arduino's hardware I2C pins to control the Serial 7-Segment Display. Both pieces of code use the [Wire library](http://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&ved=0CCEQFjAA&url=http%3A%2F%2Fwww.arduino.cc%2Fen%2FReference%2FWire&ei=Z1iZUJKRMqLXyAGspIHQCQ&usg=AFQjCNHa4v6il8gcy0XvBNx5W-FbdYd-Fg) to send the I2C data.
 
 You should connect the display to the Arduino's I2C pins. Connect SDA's to SDA's and SCL's to SCL's. On older Arduino's, without the designated *SDA* and *SCL* pins, **A4 is SDA** and **A5 is SCL**.
+
+<div align="center"><table>
+<tr align="center"><td><b>Arduino Pin</b></td><td><b>Serial 7-Segment Display Pin</b></td></tr>
+<tr align="center"><td>SDA (A4)</td><td>SDA</td></tr>
+<tr align="center"><td>SCL (A5)</td><td>SCL</td></tr>
+<tr align="center"><td>5V</td><td>VCC</td></tr>
+<tr align="center"><td>GND</td><td>GND</td></tr>
+</table></div>
+
+*SDA* and *SCL* on the display are located on both sides. You can connect to pins on either side, these pins are connected together.
 
 The I2C interface specifies pull-up resistors. You shouldn't need those, as the Wire library makes use of the ATmega328's internal pull-up resistors.
 
