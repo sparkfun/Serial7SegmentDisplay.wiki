@@ -31,9 +31,25 @@ This example code shows how to control the baud rate and other settings on the S
 Did you set your Serial7Segment display to a baud rate you don't know? This example sketch should get you fixed up! This example code sends the [factory reset command](http://github.com/sparkfun/Serial7SegmentDisplay/wiki/Special-Commands#wiki-reset) at 12 different baud rates.
 
 ## SPI Examples
+### [S7S_Example_SPI_Basic](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Basic)
+### [S7S_Example_SPI_Settings](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Settings)
 
 ## I2C Examples
+The following examples show how to use Arduino's hardware I2C pins to control the Serial 7-Segment Display. Both pieces of code use the [Wire library](http://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&ved=0CCEQFjAA&url=http%3A%2F%2Fwww.arduino.cc%2Fen%2FReference%2FWire&ei=Z1iZUJKRMqLXyAGspIHQCQ&usg=AFQjCNHa4v6il8gcy0XvBNx5W-FbdYd-Fg) to send the I2C data.
 
+You should connect the display to the Arduino's I2C pins. Connect SDA's to SDA's and SCL's to SCL's. On older Arduino's, without the designated *SDA* and *SCL* pins, **A4 is SDA** and **A5 is SCL**.
+
+The I2C interface specifies pull-up resistors. You shouldn't need those, as the Wire library makes use of the ATmega328's internal pull-up resistors.
+
+Also make sure to power the display at 5V!
+
+On all examples the display's address is assumed to be the default - 0x71. If you've modified that value on the display, then make sure to change it in the example code.
+
+### [S7S_Example_I2C_Basic](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_I2C_Basic)
+This is example code that shows how to send data over I2C to the display.
+
+### [S7S_Example_I2C_Settings](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_I2C_Settings)
+This is example code that shows how to control the brightness level of the display over I2C.
 ***
 
 # Datasheet Links:
