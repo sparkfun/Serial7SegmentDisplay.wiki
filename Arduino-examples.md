@@ -5,8 +5,17 @@ All of the Arduino sketches listed below are provided under the *Beerware* licen
 ## Serial Examples
 The following example sketches show how you could use the Arduino's hardware or software UARTs to interface with the S7S:
 
-For all example sketches, Arduino's software serial library is used. The display should be powered off 5V, and pin 7 of the communicating Arduino should be connected to the display's RX pin.
-!!! Fritzing pic needed
+For all example sketches, Arduino's software serial library is used. The display should be powered off 5V, and pin 8 of the communicating Arduino should be connected to the display's RX pin.
+<div align="center"><table>
+<tr align="center"><td><b>Arduino Pin</b></td><td><b>Serial 7-Segment Display Pin</b></td></tr>
+<tr align="center"><td>7 (Software RX)</td><td>TX</td></tr>
+<tr align="center"><td>8 (Software TX)</td><td>RX</td></tr>
+<tr align="center"><td>5V</td><td>VCC</td></tr>
+<tr align="center"><td>GND</td><td>GND</td></tr>
+</table></div>
+Connecting to the display's TX pin is optional. Communication from Arduino to display should only be one way.
+
+The display's RX pin is located in two places - on the top header and on one of the sides. The side pin is mostly intended to be connected to an FTDI board, but you could connect to either of those pins.
 
 ### [S7S_Example_Serial_Basic](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_Serial_Basic)
 This is example code that shows how to display basic numbers on the display.
@@ -46,8 +55,7 @@ Connecting the displays *SDO* pin to MISO (12) on the Arduino is not required. C
 
 ### [S7S_Example_SPI_Basic](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Basic)
 This is example code that shows how to send data over SPI to the display.
-### [S7S_Example_SPI_Settings]
-(https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Settings)
+### [S7S_Example_SPI_Settings](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_SPI_Settings)
 This is example code that shows how to send data over SPI to the display.
 
 ## I2C Examples
