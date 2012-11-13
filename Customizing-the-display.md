@@ -27,7 +27,7 @@ If you want to practice, try loading the code from the [Serial7SegmentDisplay/fi
 
 First, you'll need to select *Serial 7-Segment Display* from the **Tools > Board** menu. This was added when we installed the addon in the first step.
 
-<div align="center"><a href="dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/boardSelection.png"><img src="dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/boardSelection_medium.png"></a></div>
+<div align="center"><a href="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/boardSelection.png"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/boardSelection_medium.png"></a></div>
 
 Then you'll need to select your FTDI board's serial port, under the **Tool > Serial Port** menu.
 
