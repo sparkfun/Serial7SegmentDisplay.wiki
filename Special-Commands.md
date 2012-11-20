@@ -22,7 +22,7 @@ First, a quick breakdown of the commands, their control byte and any data bytes:
 <tr align="center"><td>Digit 4 control</td><td>0x7E</td><td>0-127</td><td>1 bit per segment</td></tr>
 <tr align="center"><td>Baud rate config</td><td>0x7F</td><td>0-11</td><td>See baud section</tr>
 <tr align="center"><td>I2C address Config</td><td>0x80</td><td>1-126</td><td>Data byte is I2C addres</td></tr>
-<tr align="center"><td>Factory reset</td><td>0x80</td><td>None</td></tr>
+<tr align="center"><td>Factory reset</td><td>0x81</td><td>None</td></tr>
 </table>
 
 These commands can be sent to the display using any of the three communication methods (serial, SPI, I2C). For ease of understanding, Arduino examples are shown using serial.
