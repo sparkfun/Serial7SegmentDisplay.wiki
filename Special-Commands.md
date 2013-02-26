@@ -136,7 +136,7 @@ Like the decimal command, the data byte uses individual bits to control each of 
 <div align="center">
 <table align="center">
 <tr align="center"><td>Bit:</td><td>7 (msb)</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 (lsb)</td></tr>
-<tr align="center"><td>Segment:</td><td>X</td><td>G</td><td>F</td><td>E</td><td>D</td><td>C</td><td>B</td><td>A</td></tr>
+<tr align="center"><td>Segment:</td><td>X</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
 </table>
 </div>
 
