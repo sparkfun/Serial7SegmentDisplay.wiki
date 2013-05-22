@@ -142,6 +142,8 @@ Like the decimal command, the data byte uses individual bits to control each of 
 
 The most significant bit has no effect on the display.
 
+The individual segment control commands will have no effect on the cursor, which will remain at whatever position it was before the command was issued.
+
 ### Example: Making wacky displays
 Maybe you've got a hankering to create some sort of knock-off [_Predator_ self-destruct clock](http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/predator2-sef-destruct.jpg)? And need to create a new numeral system:
 <p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/individualExample_md.png"/></p>
