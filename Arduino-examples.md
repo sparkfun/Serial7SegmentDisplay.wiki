@@ -73,11 +73,14 @@ You should connect the display to the Arduino's I2C pins. Connect SDA's to SDA's
 
 *SDA* and *SCL* on the display are located on both sides. You can connect to pins on either side, these pins are connected together.
 
-The I2C interface specifies pull-up resistors. You shouldn't need those, as the Wire library makes use of the ATmega328's internal pull-up resistors.
+The I2C interface specifies pull-up resistors. You shouldn't need those, as the Wire library makes use of the ATmega328's internal pull-up resistors. If you have multiple I2C devices on the same bus or need to use faster SCL data rates 4.7k pull up resistors are recommended on SDA/SCL.
 
 Also make sure to power the display at 5V!
 
 On all examples the display's address is assumed to be the default - 0x71. If you've modified that value on the display, then make sure to change it in the example code.
+
+Please Note: 0x71 is the 7-bit I2C address. If you are using a different language than Arduino you will probably need to add the Read/Write bit to the end of the address. This means the default read address for the OpenSegment is 0b.1110.0011 or 0xE3 and the write address is 0b.1110.0010 or 0xE2. For more information see our [I2C tutorial](https://learn.sparkfun.com/tutorials/i2c).
+
 
 ### [S7S_Example_I2C_Basic](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_I2C_Basic)
 This is example code that shows how to send data over I2C to the display.
