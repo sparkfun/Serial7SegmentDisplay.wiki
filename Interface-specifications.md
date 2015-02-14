@@ -17,6 +17,14 @@ A slightly more advanced serial communication method, I2C assigns the slave devi
 
 The default address of the 7-Segment Serial display is **0x71**. This value can be set using the [I2C Address Configuration command](Special-Commands#wiki-i2cAddress). If multiple displays are tied to the same I2C bus, it may be necessary to set each of their addresses to a different 7-bit value (unless you want them to display the same data).
 
+**Please Note:** 0x71 is the 7-bit I2C address. If you are using a different language than Arduino you will probably need to add the Read/Write bit to the end of the address. This means the default read address for the OpenSegment is 0b.1110.0011 or 0xE3 and the write address is 0b.1110.0010 or 0xE2. For more information see our [I2C tutorial](https://learn.sparkfun.com/tutorials/i2c).
+
+The Serial7Segment firmware and OpenSegment support standard 100kHz and fast 400kHz I2C SCL speeds. Use the following code in Arduino to enable 400kHz fast I2C speed:
+
+    Wire.begin(); //Join the bus as master
+    //By default .begin() will set I2C SCL to Standard Speed mode of 100kHz
+    Wire.setClock(400000); //Optional - set I2C SCL to High Speed Mode of 400kHz
+
 ***
 
 # Datasheet Links:
