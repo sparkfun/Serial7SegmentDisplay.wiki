@@ -79,8 +79,13 @@ Also make sure to power the display at 5V!
 
 On all examples the display's address is assumed to be the default - 0x71. If you've modified that value on the display, then make sure to change it in the example code.
 
-Please Note: 0x71 is the 7-bit I2C address. If you are using a different language than Arduino you will probably need to add the Read/Write bit to the end of the address. This means the default read address for the OpenSegment is 0b.1110.0011 or 0xE3 and the write address is 0b.1110.0010 or 0xE2. For more information see our [I2C tutorial](https://learn.sparkfun.com/tutorials/i2c).
+**Please Note:** 0x71 is the 7-bit I2C address. If you are using a different language than Arduino you will probably need to add the Read/Write bit to the end of the address. This means the default read address for the OpenSegment is 0b.1110.0011 or 0xE3 and the write address is 0b.1110.0010 or 0xE2. For more information see our [I2C tutorial](https://learn.sparkfun.com/tutorials/i2c).
 
+The Serial7Segment firmware and OpenSegment support standard 100kHz and fast 400kHz I2C SCL speeds. Use the following code in Arduino to enable 400kHz fast I2C speed:
+
+    Wire.begin(); //Join the bus as master
+    //By default .begin() will set I2C SCL to Standard Speed mode of 100kHz
+    Wire.setClock(400000); //Optional - set I2C SCL to High Speed Mode of 400kHz
 
 ### [S7S_Example_I2C_Basic](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware/Serial%207-Segment%20Display/Arduino_Examples/S7S_Example_I2C_Basic)
 This is example code that shows how to send data over I2C to the display.
