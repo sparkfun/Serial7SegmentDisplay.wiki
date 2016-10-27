@@ -233,7 +233,7 @@ The following lines of Arduino code have come in handy, when you need to bring t
 
 <pre>
 <font color="#CC6600">int</font> baudRates[12] = {2400, 4800, 9600, 14400, 19200, 38400, 
-57600,&nbsp;7600,&nbsp;115200,&nbsp;250000,&nbsp;500000,&nbsp;1000000};
+57600,&nbsp;76800,&nbsp;115200,&nbsp;250000,&nbsp;500000,&nbsp;1000000};
 <font color="#CC6600">for</font> (<font color="#CC6600">int</font> i=0; i&lt;12; i++)
 {
 &nbsp;&nbsp;<font color="#CC6600"><b>Serial</b></font>.<font color="#CC6600">begin</font>(baudRates[i]);  <font color="#7E7E7E">// Set new baud rate</font>
