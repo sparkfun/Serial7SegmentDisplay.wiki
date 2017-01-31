@@ -15,7 +15,7 @@ First, a quick breakdown of the commands, their control byte and any data bytes:
 <tr align="center"><td>Clear display</td><td>0x76</td><td>None</td></tr>
 <tr align="center"><td>Decimal control</td><td>0x77</td><td>0-63</td><td>1 bit per decimal</td></tr>
 <tr align="center"><td>Cursor control</td><td>0x79</td><td>0-3</td><td>0=left=most, 3=right-most</td></tr>
-<tr align="center"><td>Brightness control</td><td>0x7A</td><td>0-255</td><td>0=dimmest, 255=brightest</td></tr>
+<tr align="center"><td>Brightness control</td><td>0x7A</td><td>0-100</td><td>0=dimmest, 100=brightest</td></tr>
 <tr align="center"><td>Digit 1 control</td><td>0x7B</td><td>0-127</td><td>1 bit per segment</td></tr>
 <tr align="center"><td>Digit 2 control</td><td>0x7C</td><td>0-127</td><td>1 bit per segment</td></tr>
 <tr align="center"><td>Digit 3 control</td><td>0x7D</td><td>0-127</td><td>1 bit per segment</td></tr>
