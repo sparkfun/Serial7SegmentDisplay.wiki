@@ -102,7 +102,7 @@ So a two byte sequence of `0x77``0x38` should be sent.
 ## <a name="brightness" id="brightness"></a>Brightness Control
 The brightness of the display can be controlled via internal PWM.
 
-To control the brightness of the display, first send the special command character `0x7A`, followed by a data byte. The data byte can be any number **between 0 and 255**. 0 represents the dimmest setting, while 255 sets the display to its brightest.
+To control the brightness of the display, first send the special command character `0x7A`, followed by a data byte. The data byte can be any number **between 0 and 100**. 0 represents the dimmest setting, while 100 sets the display to its brightest. A value greater than 100 will be rendered as 100.
 
 After the screen receives the brightness command, the brightness value is written into the processor's non-volatile memory. So the display will retain the same brightness level upon power cycling.
 
