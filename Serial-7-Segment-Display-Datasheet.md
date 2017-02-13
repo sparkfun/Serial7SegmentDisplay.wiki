@@ -19,3 +19,4 @@ The [Serial 7-Segment Display](https://www.sparkfun.com/search/results?term=seri
 4. [Special Commands](Special-Commands) - Reset, Decimal, Cursor, Brightness, Baud, TWI address, and Individual segment control
 5. [Arduino Examples](Arduino Examples) - Example Code for SPI and I2C
 6. [Customizing the Display](Customizing the Display) - Uploading a custom Arduino Sketch
+7. [Display datasheet](https://www.sparkfun.com/datasheets/Components/LED/7-Segment/YSD-439AB4B-35.pdf)
