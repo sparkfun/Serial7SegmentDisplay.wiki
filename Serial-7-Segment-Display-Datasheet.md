@@ -13,10 +13,10 @@ The [Serial 7-Segment Display](https://www.sparkfun.com/search/results?term=seri
 * Arduino-Compatible! This project is written in Arduino, for the ATmega328 microprocessor. Serial 7-Segment Displays come with a bootloader, and can be interfaced with a standard FTDI Cable/Breakout to program the board.
 
 # Datasheet Links:
-1. [Hardware Specifications](../Hardware-specifications) - Electrical characteristics, voltage ratings, current usage, timing
-2. [Interface Specifications](../Interface-Specifications) - UART, SPI, and I2C explanations
-3. [Basic Usage](../Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
-4. [Special Commands](../Special-Commands) - Reset, Decimal, Cursor, Brightness, Baud, TWI address, and Individual segment control
-5. [Arduino Examples](../Arduino-Examples) - Example Code for SPI and I2C
-6. [Customizing the Display](../Customizing-the-Display) - Uploading a custom Arduino Sketch
+1. [Hardware Specifications](Hardware-specifications) - Electrical characteristics, voltage ratings, current usage, timing
+2. [Interface Specifications](Interface-Specifications) - UART, SPI, and I2C explanations
+3. [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
+4. [Special Commands](Special-Commands) - Reset, Decimal, Cursor, Brightness, Baud, TWI address, and Individual segment control
+5. [Arduino Examples](Arduino-Examples) - Example Code for SPI and I2C
+6. [Customizing the Display](Customizing-the-Display) - Uploading a custom Arduino Sketch
 7. [Display datasheet](https://www.sparkfun.com/datasheets/Components/LED/7-Segment/YSD-439AB4B-35.pdf)
