@@ -6,7 +6,13 @@ In order to program the display, you'll first need to download Arduino. Go to th
 ### 2) Install the Serial 7-Segment Display addon
 Once you've got Arduino downloaded and installed, there's one more step required to use the S7S - installing the addon. The addon adds a _Serial 7-Segment Display_ option to Arduino's _Tools > Board_ menu.
 
-In the [firmware](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware) folder of this repo, there's a *hardware* directory. That directory should be **placed in your Arduino sketchbook**. Where's your Arduino sketchbook?  Well, by default, it should be an Arduino folder in your home directory, but to double-check you can go to *File > Preferences* within Arduino and see the Sketchbook location text box.
+#### Using the latest Arduino 1.8.x IDE
+
+Paste `https://raw.githubusercontent.com/sparkfun/Arduino_Boards/master/IDE_Board_Manager/package_sparkfun_index.json` into the **Additional Boards Manager URL** in preferences. Then use **Tools > Board > Boards Manager** to find the **Serial 7-Segment Display** board and click **Install**
+
+#### Using the old Arduino 1.0.x IDE
+
+You must install the board manually. In the [firmware](https://github.com/sparkfun/Serial7SegmentDisplay/tree/master/firmware) folder of this repo, there's a *hardware* directory. That directory should be **placed in your Arduino sketchbook**. Where's your Arduino sketchbook?  Well, by default, it should be an Arduino folder in your home directory, but to double-check you can go to *File > Preferences* within Arduino and see the Sketchbook location text box.
 <div align="center"><img src="https://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/MaKey_MaKey_QuickStart/sketchbook3.png"></div>
 Once you've got the folder in place, if you had Arduino open, close and re-open it to finish the addon installation.
 
