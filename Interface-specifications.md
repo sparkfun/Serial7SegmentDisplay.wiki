@@ -29,8 +29,8 @@ The Serial7Segment firmware and OpenSegment support standard 100kHz and fast 400
 
 # Datasheet Links:
 * [Datasheet Homepage](Serial-7-Segment-Display-Datasheet)
-* [Hardware-Specifications](Hardware Specifications) - Electrical characteristics, voltage ratings, current usage, timing
+* [Hardware Specifications](Hardware-Specifications) - Electrical characteristics, voltage ratings, current usage, timing
 * [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
 * [Special Commands](Special-Commands) - Reset, Decimal, Cursor, Brightness, Baud, TWI address, and Individual segment control
-* [Arduino-Examples](Arduino Examples) - Example Code for SPI and I2C
-* [Customizing-the-Display](Customizing the Display) - Uploading a custom Arduino Sketch
+* [Arduino Examples](Arduino-Examples) - Example Code for SPI and I2C
+* [Customizing the Display](Customizing-the-Display) - Uploading a custom Arduino Sketch
