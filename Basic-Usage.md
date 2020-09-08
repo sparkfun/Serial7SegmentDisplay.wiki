@@ -87,4 +87,4 @@ In the above example, we can't be guaranteed that the cursor is at position 1. T
 * [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
 * [Special Commands](Special-Commands) - Reset, Decimal, Cursor, Brightness, Baud, TWI address, and Individual segment control
 * [Arduino-Examples](Arduino-Examples) - Example Code for SPI and I2C
-* [Customizing-the-Display](Customizing the Display) - Uploading a custom Arduino Sketch
+* [Customizing-the-Display](Customizing-the-Display) - Uploading a custom Arduino Sketch
