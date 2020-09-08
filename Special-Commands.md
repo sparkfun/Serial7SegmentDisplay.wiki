@@ -256,8 +256,8 @@ The factory reset command is sent from all possible baud rates. The display shou
 
 # Datasheet Links:
 * [Datasheet Homepage](Serial-7-Segment-Display-Datasheet)
-* [Hardware-Specifications](Hardware Specifications) - Electrical characteristics, voltage ratings, current usage, timing
-* [Interface-Specifications](Interface Specifications) - UART, SPI, and I2C explanations
+* [Hardware Specifications](Hardware-Specifications) - Electrical characteristics, voltage ratings, current usage, timing
+* [Interface Specifications](Interface-Specifications) - UART, SPI, and I2C explanations
 * [Basic Usage](Basic-Usage) - Displaying Numbers and Characters, Clearing, Cursor Control
-* [Arduino-Examples](Arduino Examples) - Example Code for SPI and I2C
-* [Customizing-the-Display](Customizing the Display) - Uploading a custom Arduino Sketch
+* [Arduino Examples](Arduino-Examples) - Example Code for SPI and I2C
+* [Customizing the Display](Customizing-the-Display) - Uploading a custom Arduino Sketch
