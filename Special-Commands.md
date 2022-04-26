@@ -79,12 +79,12 @@ The following figure shows the bit representation for each decimal point (0 is t
 <div align="center">
 <table align="center">
 <tr align="center"><td>Bit:</td><td>7 (msb)</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 (lsb)</td></tr>
-<tr align="center"><td>Segment:</td><td>X</td><td>X</td><td>Apostrophe</td><td>Colon</td><td>Digit 4</td><td>Digit 3</td><td>Digit 2</td><td>Digit 1</td></tr>
+<tr align="center"><td>Segment:</td><td>X</td><td>X</td><td>Apostrophe</td><td>Colon</td><td>Decimal 3</td><td>Decimal 2</td><td>Decimal 1</td><td>Decimal 0</td></tr>
 </table>
 </div>
 <p align="center"><img src="http://dlnmh9ip6v2uc.cloudfront.net/tutorialimages/Serial7SegmentDisplay/decimal_bits_sm.png"\></p>
 
-**Note:** Because they're wired together inside the LED, the two decimal points cannot be individually controlled. Both will either be on or off.
+**Note:** Because they're wired together inside the LED, the two colon dots cannot be individually controlled. Both will either be on or off.
 
 ### Example: Turning on the colon, apostrophe, and far-right decimal point
 To turn on the colon, apostrophe, and far-right decimal point we need to set bits 4, 5, and 3, respectively. Our data byte will therefore be: `0b00111000` (ie. hex `0x38`, or decimal `56`).
