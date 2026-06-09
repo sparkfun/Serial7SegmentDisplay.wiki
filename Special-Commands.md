@@ -53,7 +53,7 @@ To make the display read _12Ab_., we can't be guaranteed that the cursor is at p
 ## <a name="cursor" id="cursor"></a>Cursor Control
 You can control the cursor using the cursor control command. To move the cursor, first send the cursor control byte `0x79`, then send an 8-bit data byte with **value between 0 and 3**. A data value of 0 will set the cursor to position 1 (left-most), a value of 3 will set the cursor to the right-most digit.
 
-###Example: Using the Move Cursor Command
+### Example: Using the Move Cursor Command
 To set the cursor to the second digit (the digit immediately left of the colon), send the following 2-byte sequence: `[0x79][0x01]`
 
 **Sample Arduino Snippet (Serial Mode)**:
